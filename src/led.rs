@@ -25,6 +25,6 @@ pub fn led_toggle() {
     if state {
         gpio::gpio_set_pin(GPIOC_BASE, LED_PIN, gpio::PinState::Low);
     } else {
-        gpio::gpio_set_pin(GPIOC_BASE, LED_PIN, gpio::PinState::Low)
+        gpio::gpio_set_pin(GPIOC_BASE, LED_PIN, gpio::PinState::High)
     }
 }

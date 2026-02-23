@@ -28,7 +28,7 @@ pub fn set_bits(reg_addr: *mut u32, bit_position: u32, bit_val: u32, bit_mask: u
     unsafe { ptr::write_volatile(reg_addr, reg_value) }
 }
 
-pub fn get_bit(reg_addr: *mut u32, bit: u32) -> bool {
+pub fn get_bit(reg_addr: *const u32, bit: u32) -> bool {
     let reg_value = unsafe { ptr::read_volatile(reg_addr) };
-    (reg_value & (1 << bit)) != 0
+    ((reg_value >> bit) & 0x1) != 0
 }
