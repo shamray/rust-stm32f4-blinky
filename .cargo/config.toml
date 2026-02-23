@@ -1,0 +1,8 @@
+[build]
+target = "thumbv7em-none-eabihf"
+
+[target.thumbv7em-none-eabihf]
+rustflags = ["-C", "link-arg=-Tmemory.x"]
+runner = 'probe-rs run --chip STM32F401CC'
+
+# rust-analyzer will now use the build target above and not try to load the std test harness.
